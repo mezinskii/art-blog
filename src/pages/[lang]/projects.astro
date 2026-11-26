@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { useTranslations, type UiType } from "../../i18n/utils";
-import { projects, workshop } from "../../data/projects";
+import { projects, workshop, projectUrl } from "../../data/projects";
 
 export async function getStaticPaths() {
   return ["en", "ru"].map((lang) => ({ params: { lang } }));
@@ -83,18 +83,17 @@ const tt = (en: string, ru: string) => (lang === "ru" ? ru : en);
               <dt>{t("projects.spec.platforms")}</dt>
               <dd>{p.platforms}</dd>
             </div>
-            <div>
-              <dt>{t("projects.spec.stack")}</dt>
-              <dd>{p.stack}</dd>
-            </div>
+            {p.stack && (
+              <div>
+                <dt>{t("projects.spec.stack")}</dt>
+                <dd>{p.stack}</dd>
+              </div>
+            )}
           </dl>
 
           <div class="actions">
-            <a class="btn-solid" href={p.url || "#"} aria-disabled={!p.url}>
+            <a class="btn-solid" href={projectUrl(p, lang) || "#"} aria-disabled={!projectUrl(p, lang)}>
               {t("projects.cta.open")} →
-            </a>
-            <a class="btn-outline" href={p.url || "#"} aria-disabled={!p.url}>
-              {t("projects.cta.notes")}
             </a>
           </div>
         </div>

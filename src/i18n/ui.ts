@@ -58,7 +58,6 @@ export const ui = {
     "projects.spec.platforms": "Платформы",
     "projects.spec.stack": "Сделано на",
     "projects.cta.open": "Открыть",
-    "projects.cta.notes": "Заметки",
 
     "about.eyebrow": "Переписка",
     "about.channels": "Шесть каналов",
@@ -135,7 +134,6 @@ export const ui = {
     "projects.spec.platforms": "Platforms",
     "projects.spec.stack": "Made with",
     "projects.cta.open": "Open",
-    "projects.cta.notes": "Notes",
 
     "about.eyebrow": "Correspondence",
     "about.channels": "Six channels",

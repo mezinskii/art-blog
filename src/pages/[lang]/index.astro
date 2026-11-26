@@ -8,7 +8,7 @@ import {
   postTag,
 } from "../../content/config";
 import { getQuotesByLang } from "../../lib/sanity/quotes";
-import { projects } from "../../data/projects";
+import { projects, projectUrl } from "../../data/projects";
 import FormattedDate from "../../components/FormattedDate.astro";
 
 export async function getStaticPaths() {
@@ -90,7 +90,7 @@ const langQuotes = (lang === "ru" ? quotes.ru : quotes.en).slice(0, 30);
 
     <div class="projects-strip">
       {projects.map((p) => (
-        <a class="proj-card" href={p.url || `/${lang}/projects#${p.id}`}>
+        <a class="proj-card" href={projectUrl(p, lang) || `/${lang}/projects#${p.id}`}>
           <div class="proj-meta">
             <span class="mono">№ {p.num} · {(lang === "ru" ? p.tag.ru : p.tag.en).toUpperCase()}</span>
             <span class="mono dim">{p.year}</span>

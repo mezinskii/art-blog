@@ -17,16 +17,41 @@ export type Project = {
    * face, a dormant one shows a schematic.
    */
   cover?: ProjectI18n;
-  url: string;
+  /** One link for both languages, or one per language (a book with an edition in each). */
+  url: string | ProjectI18n;
   status: ProjectI18n;
   platforms: string;
-  stack: string;
+  /** What it is built with. A book has none, and its card skips the row. */
+  stack?: string;
 };
 
 export const projects: Project[] = [
   {
-    id: "prayers",
+    id: "reading-marcus",
     num: "I",
+    title: { en: "Reading Marcus Aurelius", ru: "Читая Марка Аврелия" },
+    tag: { en: "Book", ru: "Книга" },
+    desc: {
+      en: "A book on reading the Meditations as spiritual exercises: the complete text in George Long's translation with commentary on 107 key passages.",
+      ru: "Книга о том, как читать «Размышления» как духовные упражнения: полный текст в переводе Роговина и комментарий к ста ключевым фрагментам.",
+    },
+    year: 2026,
+    accent: "#8a3b24",
+    glyph: "MA",
+    cover: {
+      en: "/images/projects/reading-marcus-en.png",
+      ru: "/images/projects/reading-marcus.png",
+    },
+    url: {
+      en: "https://readaurelius.org/reading-marcus",
+      ru: "https://readaurelius.org/ru", // страница книги на русском появится после выхода в Ridero
+    },
+    status: { en: "Available", ru: "Скоро" },
+    platforms: "Kindle, paperback, EPUB, FB2",
+  },
+  {
+    id: "prayers",
+    num: "II",
     title: { en: "Antique Prayers", ru: "Античные молитвы" },
     tag: { en: "Reading app", ru: "Приложение" },
     desc: {
@@ -47,7 +72,7 @@ export const projects: Project[] = [
   },
   {
     id: "aurelius",
-    num: "II",
+    num: "III",
     title: { en: "Aurelius Archive", ru: "Архив Марка Аврелия" },
     tag: { en: "Web archive", ru: "Веб-архив" },
     desc: {
@@ -68,7 +93,7 @@ export const projects: Project[] = [
   },
   {
     id: "meditations",
-    num: "III",
+    num: "IV",
     title: { en: "Meditations Reader", ru: "Чтение Марка Аврелия" },
     tag: { en: "Reading app", ru: "Приложение" },
     desc: {
@@ -85,7 +110,7 @@ export const projects: Project[] = [
   },
   {
     id: "stoics",
-    num: "IV",
+    num: "V",
     title: { en: "Stoic Quotes", ru: "Цитаты стоиков" },
     tag: { en: "Mobile app", ru: "Приложение" },
     desc: {
@@ -109,3 +134,7 @@ export const workshop: WorkshopItem[] = [
   { title: { en: "Greek/Latin parallel reader", ru: "Греко-латинский параллельный чтец" }, when: "2026·II" },
   { title: { en: "Liturgy of the hours, simplified", ru: "Литургия часов, упрощённая" }, when: "2026·III" },
 ];
+
+/** The project's link in the given language. */
+export const projectUrl = (p: Project, lang: "en" | "ru"): string =>
+  typeof p.url === "string" ? p.url : p.url[lang];
